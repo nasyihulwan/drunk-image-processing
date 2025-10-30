@@ -58,9 +58,9 @@ def calculate_MAR(landmarks, indices, frame_width, frame_height):
 
 def generate_frames():
     global frame_count, yawn_count, eye_closed_count, yawn_times, current_status, status_message, camera
-    global yawning_in_progress, eye_closing_in_progress # Must access state flags globally
+    global yawning_in_progress, eye_closing_in_progress
 
-    if camera is None: # Only open camera if not already open (prevents opening twice)
+    if camera is None:
         camera = cv2.VideoCapture(0)
 
     # Original redundant call removed: camera = cv2.VideoCapture(0)
@@ -185,7 +185,7 @@ def stop_camera():
     global camera
     if camera is not None:
         camera.release()
-        camera = None # Set to None to allow restart
+        camera = None
     return jsonify({'status': 'stopped'})
 
 if __name__ == '__main__':
